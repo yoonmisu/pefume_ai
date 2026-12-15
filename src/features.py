@@ -1,0 +1,83 @@
+"""특성 만들기: 노트·어코드 펼치기, 농도 처리, 파생 열, (비교 모델용) 브랜드."""
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+NOTE_POSITION_COLS = ["Top_Notes", "Middle_Notes", "Base_Notes"]
+ACCORD_COL = "Main_Accords"
+TEXT_COLS = NOTE_POSITION_COLS + [ACCORD_COL]
+CONC_COL = "Concentration"
+BRAND_COL = "Brand"
+DERIVED_COLS = ["n_top", "n_middle", "n_base", "has_perfumer"]
+
+# 특성으로 절대 쓰지 않는 열 (누수 또는 식별용)
+FORBIDDEN_COLS = ["Rating_Value", "Rating_Count", "Release_Year", "Name", "URL", "Number", "is_hit"]
+
+
+def split_list(text):
+    """쉼표로 자르고 앞뒤 공백을 지우고 소문자로 바꾼다.
+    CountVectorizer의 tokenizer로 쓴다. joblib 저장을 위해 lambda가 아닌 이름 있는 함수로 둔다."""
+    if not isinstance(text, str) or not text.strip():
+        return []
+    return [t.strip().lower() for t in text.split(",") if t.strip()]
+
+
+def _count(text):
+    return len(split_list(text))
+
+
+def add_row_features(df: pd.DataFrame) -> pd.DataFrame:
+    """행 하나만 보고 계산하는 파생 열을 붙인다.
+    다른 행의 통계(평균, 최빈값 등)를 쓰지 않으므로 분할 전에 계산해도 누수가 아니다."""
+    out = df.copy()
+    out["n_top"] = out["Top_Notes"].map(_count)
+    out["n_middle"] = out["Middle_Notes"].map(_count)
+    out["n_base"] = out["Base_Notes"].map(_count)
+    out["has_perfumer"] = out["Perfumers"].notna().astype(int)
+    # CountVectorizer는 빈 값을 받을 수 없으므로 빈 문자열로 바꾼다
+    for c in TEXT_COLS:
+        out[c] = out[c].fillna("")
+    return out
+
+
+def _vec(max_features):
+    return CountVectorizer(binary=True, tokenizer=split_list, token_pattern=None,
+                           lowercase=False, max_features=max_features)
+
+
+def build_preprocessor(use_brand: bool = False, max_features: int = 50, top_brands: int = 50):
+    """ColumnTransformer를 만든다. fit은 반드시 Train에서만 한다.
+    - 노트(탑·미들·베이스)와 어코드: 위치별로 따로 '있음/없음' 열 (Train에서 자주 나온 상위 max_features개)
+    - Concentration: 결측은 '미기재'로 채운 뒤 원-핫. Train에서 30번 미만인 값과 처음 보는 값은 '드문 값' 하나로 묶음
+    - 파생 열: 그대로 통과
+    - use_brand=True일 때만 Brand: Train 상위 top_brands개만 원-핫, 나머지와 처음 보는 브랜드는 '기타'(모두 0)
+    """
+    transformers = [
+        ("top", _vec(max_features), "Top_Notes"),
+        ("middle", _vec(max_features), "Middle_Notes"),
+        ("base", _vec(max_features), "Base_Notes"),
+        ("accord", _vec(max_features), ACCORD_COL),
+        ("conc", Pipeline([
+            ("fill", SimpleImputer(strategy="constant", fill_value="미기재")),
+            # Train에서 30번 미만 나온 드문 농도(133종 중 대부분)는 하나의 '드문 값' 열로 묶는다
+            ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=30)),
+        ]), [CONC_COL]),
+        ("derived", "passthrough", DERIVED_COLS),
+    ]
+    if use_brand:
+        transformers.append(("brand", Pipeline([
+            ("fill", SimpleImputer(strategy="constant", fill_value="기타")),
+            ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist",
+                                     max_categories=top_brands + 1)),
+        ]), [BRAND_COL]))
+    return ColumnTransformer(transformers, remainder="drop", verbose_feature_names_out=True)
+
+
+def feature_input_cols(use_brand: bool = False):
+    """전처리기에 넣는 입력 열 목록. 여기에 없는 열은 모델에 들어가지 않는다."""
+    cols = TEXT_COLS + [CONC_COL] + DERIVED_COLS
+    return cols + [BRAND_COL] if use_brand else cols
