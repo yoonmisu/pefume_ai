@@ -27,4 +27,6 @@ RANDOM_STATE = 42
 YEAR_COL = "Release_Year"
 COUNT_COL = "Rating_Count"
 LABEL_COL = "is_hit"
-NOTE_COLS = ["Top_Notes", "Middle_Notes", "Base_Notes", "Main_Accords"]
+NOTE_POSITION_COLS = ["Top_Notes", "Middle_Notes", "Base_Notes"]
+ACCORD_COL = "Main_Accords"
+NOTE_COLS = NOTE_POSITION_COLS + [ACCORD_COL]

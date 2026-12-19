@@ -1,7 +1,7 @@
 """사람 규칙(기준선). 규칙 내용은 학생이 정했다.
 
 규칙: 주요 어코드에 smoky, oriental, leathery, resinous, spicy 중 2개 이상이 있으면 히트.
-근거: Train 그래프 1에서 이 어코드들의 히트 비율이 전체 평균 0.20보다 높았다(0.26~0.32).
+근거: Train 그래프 1에서 이 어코드들의 히트 비율이 전체 평균 0.20보다 높았다(v1 0.26~0.32, v2 범위 0.25~0.32).
 """
 import numpy as np
 import pandas as pd

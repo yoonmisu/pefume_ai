@@ -1,4 +1,4 @@
-"""특성 만들기: 노트·어코드 펼치기, 농도 처리, 파생 열, (비교 모델용) 브랜드."""
+"""특성 만들기: 노트·어코드 펼치기, 농도 처리, 파생 열(노트 개수), (비교 모델용) 브랜드."""
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -12,10 +12,12 @@ ACCORD_COL = "Main_Accords"
 TEXT_COLS = NOTE_POSITION_COLS + [ACCORD_COL]
 CONC_COL = "Concentration"
 BRAND_COL = "Brand"
-DERIVED_COLS = ["n_top", "n_middle", "n_base", "has_perfumer"]
+# v2: 조향사 정보 유무(has_perfumer)는 뺐다. 향이 아니라 "데이터가 채워진 정도"를 대신 보는 특성이라
+# 정보가 항상 채워져 있는 기획안에는 의미가 없다.
+DERIVED_COLS = ["n_top", "n_middle", "n_base"]
 
 # 특성으로 절대 쓰지 않는 열 (누수 또는 식별용)
-FORBIDDEN_COLS = ["Rating_Value", "Rating_Count", "Release_Year", "Name", "URL", "Number", "is_hit"]
+FORBIDDEN_COLS = ["Rating_Value", "Rating_Count", "Release_Year", "Name", "URL", "Number", "Perfumers", "is_hit"]
 
 
 def split_list(text):
@@ -37,7 +39,6 @@ def add_row_features(df: pd.DataFrame) -> pd.DataFrame:
     out["n_top"] = out["Top_Notes"].map(_count)
     out["n_middle"] = out["Middle_Notes"].map(_count)
     out["n_base"] = out["Base_Notes"].map(_count)
-    out["has_perfumer"] = out["Perfumers"].notna().astype(int)
     # CountVectorizer는 빈 값을 받을 수 없으므로 빈 문자열로 바꾼다
     for c in TEXT_COLS:
         out[c] = out[c].fillna("")

@@ -16,8 +16,11 @@ def apply_scope(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
          lambda d: d[config.YEAR_COL].between(config.YEAR_MIN, config.YEAR_MAX)),
         ("Rating_Count 있음",
          lambda d: d[config.COUNT_COL].notna()),
-        ("노트·어코드 중 하나 이상 있음",
-         lambda d: d[config.NOTE_COLS].notna().any(axis=1)),
+        # v2: MD 기획안은 어코드 방향이 항상 정해져 있으므로 어코드가 없는 행은 뺀다
+        ("Main_Accords 있음",
+         lambda d: d[config.ACCORD_COL].notna()),
+        ("탑·미들·베이스 노트 중 하나 이상 있음",
+         lambda d: d[config.NOTE_POSITION_COLS].notna().any(axis=1)),
     ]
     out = df
     for name, cond in steps:
