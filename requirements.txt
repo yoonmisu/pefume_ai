@@ -1,6 +1,10 @@
-pandas
-numpy
-scikit-learn
-matplotlib
+# 만든 환경의 버전 (Python 3.11.9). 버전이 다르면 숫자가 조금 달라질 수 있다.
+pandas==3.0.5
+numpy==2.4.6
+scikit-learn==1.9.0
+scipy==1.17.1
+matplotlib==3.11.2
+joblib==1.6.0
 jupyter
-joblib
+nbconvert==7.17.1
+ipykernel==7.3.0

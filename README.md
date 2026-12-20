@@ -49,7 +49,7 @@ data/                     git에 올리지 않음 (아래 1단계에서 직접 �
 
 ### 0. 환경
 
-만든 환경의 버전입니다. 버전이 다르면 숫자가 조금 달라질 수 있습니다.
+만든 환경의 버전입니다(`requirements.txt`에 고정). 버전이 다르면 숫자가 조금 달라질 수 있습니다.
 - Python 3.11.9
 - scikit-learn 1.9.0
 - pandas 3.0.5
@@ -81,7 +81,7 @@ data/raw/parfumo_data_clean.csv
 |---|---|---|
 | `01_data_check` | 원본 확인, 사용 범위 행 수 | 59,325 → 15,042행 |
 | `02_preprocess_eda` | 범위 → 정답 → Train/Valid/Test 분할, 탐색 그래프 | `data/processed/*.csv`, `reports/figures/*.png` |
-| `03_model_compare` | 기준선과 모델 비교 (Valid), 최종 모델 결정 | `scoreboard.csv` |
+| `03_model_compare` | 기준선과 모델 비교 (Valid), 최종 모델 결정, 과적합 실험, 임계값·혼동행렬, 특성 중요도 | `scoreboard.csv`, `reports/figures/model*.png` |
 | `04_precedent_trend` | 선례·트렌드 확인, 진단 리포트 예시 | |
 | `05_final_test` | Test 최종 평가 (한 번만) | |
 | `06_final_model` | 1990~2023 전체로 다시 학습해 저장 | `models/scent_rf_final.joblib` |
