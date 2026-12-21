@@ -38,6 +38,7 @@ src/                      재사용하는 함수
   similar.py              비슷한 선례 검색 (Jaccard 유사도)
   trend.py                어코드별 출시 수·히트 비율
   diagnose.py             기획안 하나 → 진단 리포트(dict)
+  plot_style.py           그래프 공통 색·글꼴 (연한 분홍 테마)
 notebooks/                실행·확인·그래프 (번호 순서대로 실행)
 reports/report.md         최종 보고서
 reports/figures/          그래프
