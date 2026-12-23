@@ -41,8 +41,7 @@ src/                      재사용하는 함수
   plot_style.py           그래프 공통 색·글꼴 (연한 분홍 테마)
 notebooks/                실행·확인·그래프 (번호 순서대로 실행)
 reports/report.md         최종 보고서
-reports/figures/          그래프
-models/scent_rf_final.joblib   서비스용 최종 모델 (1990~2023 전체 학습)
+models/scent_rf_final.joblib   최종 모델 (1990~2023 전체 학습)
 data/                     git에 올리지 않음 (아래 1단계에서 직접 받기)
 ```
 
