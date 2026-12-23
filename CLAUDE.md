@@ -95,7 +95,7 @@
 - `src/diagnose.py`: 기획안 하나 → ①②③과 각 항목의 "말해 주지 않는 것"을 담은 dict
 - `notebooks/01_data_check.ipynb`, `02_preprocess_eda.ipynb`, `03_model_compare.ipynb`, `04_precedent_trend.ipynb`, `05_final_test.ipynb`
 - 그래프는 `reports/figures/`에 png로 저장
-- 최종 문서: `reports/report.md` (목적, 데이터 한계, 방법, Valid·Test 결과, 진단 예시, 한계와 현업 검증 여부)
+- 최종 문서: `reports/향수_진단_리포트.pdf`, `reports/향수_진단_리포트_쪽나눔.pdf` (목적, 데이터 한계, 방법, Valid·Test 결과, 진단 예시, 한계와 현업 검증 여부)
 
 ## 작업 방식
 - 한 번에 한 단계만 진행한다. 다음 단계로 넘어가기 전에 결과를 보여 주고 멈춘다.
