@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW_PATH = ROOT / "data" / "raw" / "parfumo_data_clean.csv"   # 원본 데이터 (절대 수정하지 않음)
 PROCESSED_DIR = ROOT / "data" / "processed"                    # 가공한 결과를 저장하는 곳
-FIGURES_DIR = ROOT / "reports" / "figures"                     # 그래프 그림 저장 위치
+FIGURES_DIR = ROOT / "figures"                     # 그래프 그림 저장 위치
 MODELS_DIR = ROOT / "models"                                   # 학습한 모델 저장 위치
 
 # ── 사용 범위: 어느 해에 나온 향수를 쓸지 (양 끝 포함) ──────────

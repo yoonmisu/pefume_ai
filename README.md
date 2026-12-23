@@ -39,7 +39,7 @@ src/                      재사용하는 함수
   diagnose.py             기획안 하나 → 진단 리포트(dict)
   plot_style.py           그래프 공통 색·글꼴 (연한 분홍 테마)
 notebooks/                실행·확인·그래프 (번호 순서대로 실행)
-reports/figures/          그래프
+figures/                  그래프
 models/scent_rf_final.joblib   최종 모델 (1990~2023 전체 학습)
 data/                     git에 올리지 않음 (아래 1단계에서 직접 받기)
 ```
@@ -79,8 +79,8 @@ data/raw/parfumo_data_clean.csv
 | 노트북 | 하는 일 | 나오는 것 |
 |---|---|---|
 | `01_data_check` | 원본 확인, 사용 범위 행 수 | 59,325 → 15,042행 |
-| `02_preprocess_eda` | 범위 → 정답 → Train/Valid/Test 분할, 탐색 그래프 | `data/processed/*.csv`, `reports/figures/*.png` |
-| `03_model_compare` | 기준선과 모델 비교 (Valid), 최종 모델 결정, 과적합 실험, 임계값·혼동행렬, 특성 중요도 | `scoreboard.csv`, `reports/figures/model*.png` |
+| `02_preprocess_eda` | 범위 → 정답 → Train/Valid/Test 분할, 탐색 그래프 | `data/processed/*.csv`, `figures/*.png` |
+| `03_model_compare` | 기준선과 모델 비교 (Valid), 최종 모델 결정, 과적합 실험, 임계값·혼동행렬, 특성 중요도 | `scoreboard.csv`, `figures/model*.png` |
 | `04_precedent_trend` | 선례·트렌드 확인, 진단 리포트 예시 | |
 | `05_final_test` | Test 최종 평가 (한 번만) | |
 | `06_final_model` | 1990~2023 전체로 다시 학습해 저장 | `models/scent_rf_final.joblib` |

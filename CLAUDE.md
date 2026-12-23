@@ -94,7 +94,7 @@
 - `src/trend.py`: 어코드별 연도별 출시 수·히트 비율, 기간 비교
 - `src/diagnose.py`: 기획안 하나 → ①②③과 각 항목의 "말해 주지 않는 것"을 담은 dict
 - `notebooks/01_data_check.ipynb`, `02_preprocess_eda.ipynb`, `03_model_compare.ipynb`, `04_precedent_trend.ipynb`, `05_final_test.ipynb`
-- 그래프는 `reports/figures/`에 png로 저장
+- 그래프는 `figures/`에 png로 저장
 - 최종 문서: 노션 보고서 (목적, 데이터 한계, 방법, Valid·Test 결과, 진단 예시, 한계와 현업 검증 여부)
 
 ## 작업 방식
